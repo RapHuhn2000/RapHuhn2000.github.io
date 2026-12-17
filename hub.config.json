@@ -30,24 +30,24 @@
       "title": "Raphtor",
       "icon": "raphtor-logo.png",
       "accent": "#d1a561",
-      "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor.",
-      "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor.",
+      "description": "Dein eigener Browser für Windows: dunkel und schnell, mit Werbeblocker, Passwortmanager, PDF-Editor, Add-Ons und sieben Designs mit kleinem Raptor.",
+      "description_en": "Your own browser for Windows: dark and fast, with ad blocker, password manager, PDF editor, add-ons and seven designs with a little raptor.",
       "screenshot": "shots/raphtor.jpg"
     },
     "raphtor-handybrowser": {
       "title": "Raphtor Handybrowser",
       "icon": "raphtor-handy.png",
       "accent": "#b86f5b",
-      "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC.",
-      "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC.",
+      "description": "Dein Browser für Android: dunkel und schnell, mit Werbeblocker, Passwortmanager, Abgleich mit dem PC, sieben Designs und einem Spiel für unterwegs ohne Netz.",
+      "description_en": "Your browser for Android: dark and fast, with ad blocker, password manager, PC sync, seven designs and a game for when you are offline.",
       "screenshot": "shots/raphtor-handybrowser.jpg"
     },
     "FireTV-Clean-Launcher": {
       "title": "FireTV Clean Launcher",
       "icon": "🔥",
       "accent": "#c79a6a",
-      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio.",
-      "description_en": "A tidy, ad-free home screen for Amazon Fire TV, designed on the PC with Lumen and Lumen Studio.",
+      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV. Gestaltet am PC mit Lumen und Lumen Studio.",
+      "description_en": "A tidy, ad-free home screen for Amazon Fire TV. Designed on the PC with Lumen and Lumen Studio.",
       "screenshot": "shots/FireTV-Clean-Launcher.jpg"
     }
   },
