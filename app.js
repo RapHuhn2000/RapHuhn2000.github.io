@@ -108,6 +108,8 @@
     return list;
   }
 
+  function iconHtml(i) { i = i || "✨"; return /^[\w-]+\.(png|webp|svg)$/i.test(i) ? `<img src="${esc(i)}" alt="">` : esc(i); }
+
   function cardHtml(p, feature) {
     const title = p.o.title || p.name, desc = tr(p.o, "description") || p.ghDesc, badge = tr(p.o, "badge");
     const meta = p.pushed ? `<div class="meta"><span>${esc(ago(p.pushed))}</span></div>` : "";
@@ -116,8 +118,8 @@
     const data = `style="--c:${esc(p.accent)}" data-name="${esc((title + " " + desc).toLowerCase())}"`;
     const shotSrc = /^(shots\/[\w.-]+|https:\/\/[^\s"'<>]+)$/i.test(p.o.screenshot || "") ? p.o.screenshot : "";
     const shot = shotSrc ? `<button type="button" class="info-btn" data-shot="${esc(shotSrc)}" data-title="${esc(title)}" aria-label="${esc(t("shotOf") + title)}" title="${esc(t("shotOf") + title)}">i</button>` : "";
-    if (feature) return `<article class="card feature" ${data}><div class="icon">${esc(p.o.icon || "✨")}</div><div class="body"><div class="card-head">${head}</div><p class="desc">${esc(desc)}</p>${meta}</div>${actions}${shot}</article>`;
-    return `<article class="card" ${data}><div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div>${head}</div><p class="desc">${esc(desc)}</p>${meta}${actions}${shot}</article>`;
+    if (feature) return `<article class="card feature" ${data}><div class="icon">${iconHtml(p.o.icon)}</div><div class="body"><div class="card-head">${head}</div><p class="desc">${esc(desc)}</p>${meta}</div>${actions}${shot}</article>`;
+    return `<article class="card" ${data}><div class="card-head"><div class="icon">${iconHtml(p.o.icon)}</div>${head}</div><p class="desc">${esc(desc)}</p>${meta}${actions}${shot}</article>`;
   }
 
   /* Alle festen Texte der Seite in der gewählten Sprache */

@@ -28,7 +28,7 @@
     },
     "raphtor": {
       "title": "Raphtor",
-      "icon": "🦖",
+      "icon": "raphtor-logo.png",
       "accent": "#d1a561",
       "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor.",
       "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor.",
@@ -36,7 +36,7 @@
     },
     "raphtor-handybrowser": {
       "title": "Raphtor Handybrowser",
-      "icon": "📱",
+      "icon": "raphtor-logo.png",
       "accent": "#b86f5b",
       "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC.",
       "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC.",
