@@ -12,7 +12,7 @@
   /* Texte der Oberfläche */
   const T = {
     de: {
-      eyebrow: "Projekt-Hub", theme: "Hell / Dunkel", search: "Projekt suchen …",
+      eyebrow: "Projekt-Hub", about: "Über mich", close: "Schließen", lampOff: "Licht ausschalten", lampOn: "Licht einschalten", shotOf: "Vorschau: ", theme: "Hell / Dunkel", search: "Projekt suchen …",
       projects: "Projekte", free: "Gratis", open: "Webseite öffnen", code: "Code",
       footer: "Gebaut mit Liebe und ein bisschen Glut · Neue Projekte erscheinen automatisch",
       asOf: "Stand: ", stale: "Offline-Stand, wird beim nächsten Besuch aktualisiert",
@@ -22,7 +22,7 @@
       days: (n) => `vor ${n} Tagen`, months: (n) => `vor ${n} Monaten`, years: (n) => `vor ${n} Jahren`, locale: "de-DE"
     },
     en: {
-      eyebrow: "Project hub", theme: "Light / Dark", search: "Search projects …",
+      eyebrow: "Project hub", about: "About me", close: "Close", lampOff: "Turn the light off", lampOn: "Turn the light on", shotOf: "Preview of ", theme: "Light / Dark", search: "Search projects …",
       projects: "Projects", free: "Free", open: "Open website", code: "Code",
       footer: "Built with love and a little glow · New projects appear automatically",
       asOf: "Updated: ", stale: "Offline copy, refreshed on your next visit",
@@ -114,8 +114,10 @@
     const actions = `<div class="actions"><a class="btn main" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(t("code"))}</a>` : ""}</div>`;
     const head = `<h2>${esc(title)}</h2>${badge ? `<span class="badge">${esc(badge)}</span>` : ""}`;
     const data = `style="--c:${esc(p.accent)}" data-name="${esc((title + " " + desc).toLowerCase())}"`;
-    if (feature) return `<article class="card feature" ${data}><div class="icon">${esc(p.o.icon || "✨")}</div><div class="body"><div class="card-head">${head}</div><p class="desc">${esc(desc)}</p>${meta}</div>${actions}</article>`;
-    return `<article class="card" ${data}><div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div>${head}</div><p class="desc">${esc(desc)}</p>${meta}${actions}</article>`;
+    const shotSrc = /^(shots\/[\w.-]+|https:\/\/[^\s"'<>]+)$/i.test(p.o.screenshot || "") ? p.o.screenshot : "";
+    const shot = shotSrc ? `<button type="button" class="info-btn" data-shot="${esc(shotSrc)}" data-title="${esc(title)}" aria-label="${esc(t("shotOf") + title)}" title="${esc(t("shotOf") + title)}">i</button>` : "";
+    if (feature) return `<article class="card feature" ${data}><div class="icon">${esc(p.o.icon || "✨")}</div><div class="body"><div class="card-head">${head}</div><p class="desc">${esc(desc)}</p>${meta}</div>${actions}${shot}</article>`;
+    return `<article class="card" ${data}><div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div>${head}</div><p class="desc">${esc(desc)}</p>${meta}${actions}${shot}</article>`;
   }
 
   /* Alle festen Texte der Seite in der gewählten Sprache */
@@ -129,6 +131,11 @@
     document.title = `${cfg.title} · ${t("eyebrow")}`;
     $("#tagline").textContent = tr(cfg, "tagline");
     $("#intro").textContent = tr(cfg, "intro");
+    const about = $("#about"), aboutText = tr(cfg, "about");
+    about.hidden = !aboutText;
+    $("#aboutTitle").textContent = t("about");
+    $("#aboutText").textContent = aboutText;
+    updateLampLabel();
   }
 
   let observer = null;
@@ -148,6 +155,12 @@
     // Sicherheitsnetz: falls der Beobachter nie auslöst, trotzdem anzeigen
     setTimeout(() => grid.querySelectorAll(".card:not(.in)").forEach((c) => c.classList.add("in")), 2500);
     applySearch();
+    const ab = $("#about");
+    if (!ab.hidden && !ab.classList.contains("in")) {
+      const ao = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ab.classList.add("in"); ao.disconnect(); } }), { threshold: .2 });
+      ao.observe(ab);
+      setTimeout(() => ab.classList.add("in"), 3000);
+    }
   }
 
   /* 3D-Neigung und Lichtfleck */
@@ -174,6 +187,59 @@
     });
     if (document.querySelectorAll(".card").length) $("#status").textContent = n ? "" : t("noMatch");
   }
+
+  /* Stimmung: Tageszeit-Licht, Lampenschalter, Staub im Lichtkegel */
+  const root = document.documentElement;
+  function setTimeOfDay() {
+    const h = new Date().getHours();
+    root.dataset.tod = h >= 6 && h < 10 ? "morning" : h >= 10 && h < 17 ? "day" : h >= 17 && h < 22 ? "evening" : "night";
+  }
+  setTimeOfDay();
+  setInterval(setTimeOfDay, 5 * 60 * 1000);
+
+  function updateLampLabel() {
+    const on = document.body.dataset.lamp !== "off", b = $("#lampBtn");
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", t(on ? "lampOff" : "lampOn"));
+  }
+  document.body.dataset.lamp = localStorage.getItem("hub.lamp") === "off" ? "off" : "on";
+  $("#lampBtn").addEventListener("click", () => {
+    const next = document.body.dataset.lamp === "off" ? "on" : "off";
+    document.body.dataset.lamp = next;
+    localStorage.setItem("hub.lamp", next);
+    updateLampLabel();
+  });
+
+  if (!reduce) {
+    const dust = $("#dust");
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("i"), r = Math.random;
+      const size = 1.5 + r() * 2.2;
+      p.style.cssText = `left:${30 + r() * 40}%;top:${6 + r() * 80}%;width:${size}px;height:${size}px;--t:${12 + r() * 12}s;--d:${-r() * 20}s;--o:${.35 + r() * .45};--dx:${(r() - .5) * 40}px;--dy:${-20 - r() * 40}px`;
+      dust.appendChild(p);
+    }
+  }
+
+  /* Vorschaubild per "i"-Knopf */
+  const box = document.createElement("div");
+  box.className = "lightbox"; box.hidden = true;
+  box.innerHTML = '<figure><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(box);
+  let lbOpener = null;
+  const closeBox = () => { box.hidden = true; document.body.classList.remove("lb-open"); if (lbOpener) lbOpener.focus(); };
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".lb-close")) closeBox(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".info-btn");
+    if (!b) return;
+    lbOpener = b;
+    const img = box.querySelector("img");
+    img.src = b.dataset.shot; img.alt = t("shotOf") + b.dataset.title;
+    box.querySelector("figcaption").textContent = b.dataset.title;
+    box.querySelector(".lb-close").setAttribute("aria-label", t("close"));
+    box.hidden = false; document.body.classList.add("lb-open");
+    box.querySelector(".lb-close").focus();
+  });
 
   async function init() {
     const grid = $("#grid");

@@ -23,31 +23,37 @@
       "description": "IPTV neu gedacht: Kostenloser Xtream-Codes-Player für Fire TV, Android TV, Android und Windows. Live-TV, TV-Guide, Aufnahmen, Filme, Serien und NAS.",
       "badge": "Beliebt",
       "description_en": "IPTV, reimagined: a free Xtream Codes player for Fire TV, Android TV, Android and Windows. Live TV, TV guide, recordings, movies, series and NAS.",
-      "badge_en": "Popular"
+      "badge_en": "Popular",
+      "screenshot": "shots/Raphlex.jpg"
     },
     "raphtor": {
       "title": "Raphtor",
       "icon": "🌐",
       "accent": "#d1a561",
       "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor.",
-      "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor."
+      "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor.",
+      "screenshot": "shots/raphtor.jpg"
     },
     "raphtor-handybrowser": {
       "title": "Raphtor Handybrowser",
       "icon": "📱",
       "accent": "#b86f5b",
       "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC.",
-      "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC."
+      "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC.",
+      "screenshot": "shots/raphtor-handybrowser.jpg"
     },
     "FireTV-Clean-Launcher": {
       "title": "FireTV Clean Launcher",
       "icon": "🔥",
       "accent": "#c79a6a",
       "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio.",
-      "description_en": "A tidy, ad-free home screen for Amazon Fire TV, designed on the PC with Lumen and Lumen Studio."
+      "description_en": "A tidy, ad-free home screen for Amazon Fire TV, designed on the PC with Lumen and Lumen Studio.",
+      "screenshot": "shots/FireTV-Clean-Launcher.jpg"
     }
   },
   "extraProjects": [],
   "tagline_en": "This is where my projects live. All free, all homemade.",
-  "intro_en": "Apps, browsers and tools for Fire TV, Android and Windows. Pick what interests you."
+  "intro_en": "Apps, browsers and tools for Fire TV, Android and Windows. Pick what interests you.",
+  "about": "Ich bin RapHuhn2000 und baue in meiner Freizeit Apps und Tools, die ich selbst gern hätte: aufgeräumt, werbefrei und ohne Schnickschnack. Alles hier ist kostenlos, und über Ideen oder Fehlermeldungen freue ich mich bei GitHub.",
+  "about_en": "I'm RapHuhn2000, and in my free time I build apps and tools I'd like to have myself: tidy, ad-free and no fuss. Everything here is free, and I'm happy to hear ideas or bug reports on GitHub."
 }

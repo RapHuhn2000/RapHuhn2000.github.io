@@ -7,12 +7,22 @@
 <meta name="description" content="Alle Projekte von RapHuhn2000 auf einen Blick: Raphlex, Raphtor und mehr.">
 <meta property="og:title" content="RapHuhn2000 · Projekt-Hub">
 <meta property="og:description" content="Alle meine Apps und Tools an einem Ort.">
-<meta property="og:image" content="https://hub.raphuhn2000.de/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hub.raphuhn2000.de/">
+<meta property="og:site_name" content="RapHuhn2000">
+<meta property="og:image" content="https://hub.raphuhn2000.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RapHuhn2000 Projekt-Hub: eine Pendellampe über den Projekten Raphlex, Raphtor, Handybrowser und Fire TV Launcher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RapHuhn2000 · Projekt-Hub">
+<meta name="twitter:description" content="Alle meine Apps und Tools an einem Ort.">
+<meta name="twitter:image" content="https://hub.raphuhn2000.de/og-image.png">
 <meta name="theme-color" content="#211812">
 <link rel="icon" href="hub-icon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -29,9 +39,10 @@
 </header>
 
 <main>
-  <div class="lamp" aria-hidden="true">
-    <div class="cone"></div>
-    <svg viewBox="0 0 120 112" width="104" height="97">
+  <div class="lamp">
+    <div class="cone" aria-hidden="true"><div id="dust"></div></div>
+    <button id="lampBtn" class="lamp-btn" type="button" aria-pressed="true" aria-label="Licht ausschalten" title="Licht an / aus"></button>
+    <svg viewBox="0 0 120 112" width="104" height="97" aria-hidden="true">
       <defs>
         <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6a070"/><stop offset="1" stop-color="#8d5a43"/></linearGradient>
         <radialGradient id="bulb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#f6c97a" stop-opacity="0"/></radialGradient>
@@ -57,13 +68,54 @@
     <div id="grid" class="grid" aria-live="polite"></div>
     <p id="status" class="status"></p>
   </section>
+
+  <section id="about" class="about" hidden>
+    <div class="avatar" aria-hidden="true">🐓</div>
+    <div class="about-text">
+      <h2 id="aboutTitle"></h2>
+      <p id="aboutText"></p>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
+  <svg class="shelf" viewBox="0 0 340 96" width="340" height="96" aria-hidden="true">
+    <!-- Regalbrett -->
+    <rect x="4" y="80" width="332" height="7" rx="3.5" fill="#6b4630"/>
+    <rect x="4" y="80" width="332" height="2.5" rx="1.2" fill="#8a5d40"/>
+    <!-- Buecher -->
+    <rect x="30" y="38" width="14" height="42" rx="2" fill="#b86f5b"/>
+    <rect x="46" y="30" width="12" height="50" rx="2" fill="#d1a561"/>
+    <rect x="60" y="44" width="16" height="36" rx="2" fill="#8d5a43"/>
+    <rect x="78" y="42" width="12" height="38" rx="2" fill="#c79a6a" transform="rotate(10 84 80)"/>
+    <rect x="33" y="46" width="8" height="2" fill="#f3dfc0" opacity=".6"/><rect x="49" y="40" width="6" height="2" fill="#f3dfc0" opacity=".6"/>
+    <!-- Pflanze -->
+    <g class="plant">
+      <path d="M128 80 L132 62 H160 L164 80 Z" fill="#a46a4b"/>
+      <rect x="130" y="60" width="32" height="5" rx="2.5" fill="#b8795a"/>
+      <g class="leaves" fill="#7f9a62">
+        <path d="M146 60 C134 52 130 38 138 28 C146 34 150 48 146 60 Z"/>
+        <path d="M146 60 C158 50 166 36 160 24 C150 32 146 46 146 60 Z" fill="#6f8a54"/>
+        <path d="M146 60 C146 46 146 32 146 18 C152 30 152 46 146 60 Z" fill="#8fab70"/>
+      </g>
+    </g>
+    <!-- Tasse mit Dampf -->
+    <g transform="translate(226 0)">
+      <path d="M0 58 H34 V68 C34 76 28 80 17 80 C6 80 0 76 0 68 Z" fill="#e9d3b0"/>
+      <path d="M34 62 C46 60 46 74 33 73" fill="none" stroke="#e9d3b0" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="17" cy="58" rx="17" ry="3" fill="#7a4a2f"/>
+      <path class="steam s1" d="M10 50 C4 42 16 38 10 28" fill="none" stroke="#f3dfc0" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="steam s2" d="M19 50 C13 40 25 36 19 24" fill="none" stroke="#f3dfc0" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="steam s3" d="M28 50 C22 42 33 38 27 30" fill="none" stroke="#f3dfc0" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- kleines Bild: Huhn -->
+    <circle cx="300" cy="50" r="15" fill="#3b2a20" stroke="#8a5d40" stroke-width="3"/>
+    <text x="300" y="56" text-anchor="middle" font-size="16">🐓</text>
+  </svg>
   <p data-i18n="footer">Gebaut mit Liebe und ein bisschen Glut · Neue Projekte erscheinen automatisch</p>
   <p class="small" id="updated"></p>
 </footer>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
