@@ -102,30 +102,20 @@
     const pins = (cfg.pinned || []).map((p) => p.toLowerCase());
     const rank = (p) => { const i = pins.indexOf(p.name.toLowerCase()); return i < 0 ? 999 : i; };
     list.sort((a, b) => rank(a) - rank(b) || new Date(b.pushed || 0) - new Date(a.pushed || 0));
+    const fi = cfg.featured ? list.findIndex((p) => p.name.toLowerCase() === cfg.featured.toLowerCase()) : -1;
+    if (fi > 0) list.unshift(list.splice(fi, 1)[0]);
     list.forEach((p, i) => { p.accent = p.o.accent || p.fallbackAccent || FALLBACK_COLORS[i % FALLBACK_COLORS.length]; });
     return list;
   }
 
-  function cardHtml(p) {
+  function cardHtml(p, feature) {
     const title = p.o.title || p.name, desc = tr(p.o, "description") || p.ghDesc, badge = tr(p.o, "badge");
-    return `<article class="card" style="--c:${esc(p.accent)}" data-name="${esc((title + " " + desc).toLowerCase())}">
-      <div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div><h2>${esc(title)}</h2>${badge ? `<span class="badge">${esc(badge)}</span>` : ""}</div>
-      <p class="desc">${esc(desc)}</p>
-      ${p.pushed ? `<div class="meta"><span>${esc(ago(p.pushed))}</span></div>` : ""}
-      <div class="actions"><a class="btn main" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(t("code"))}</a>` : ""}</div>
-    </article>`;
-  }
-
-  /* Zahlen hochzählen */
-  function countUp(el, to) {
-    if (reduce || to < 2) { el.textContent = to; return; }
-    const t0 = performance.now();
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / 1100);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    const meta = p.pushed ? `<div class="meta"><span>${esc(ago(p.pushed))}</span></div>` : "";
+    const actions = `<div class="actions"><a class="btn main" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(t("code"))}</a>` : ""}</div>`;
+    const head = `<h2>${esc(title)}</h2>${badge ? `<span class="badge">${esc(badge)}</span>` : ""}`;
+    const data = `style="--c:${esc(p.accent)}" data-name="${esc((title + " " + desc).toLowerCase())}"`;
+    if (feature) return `<article class="card feature" ${data}><div class="icon">${esc(p.o.icon || "✨")}</div><div class="body"><div class="card-head">${head}</div><p class="desc">${esc(desc)}</p>${meta}</div>${actions}</article>`;
+    return `<article class="card" ${data}><div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div>${head}</div><p class="desc">${esc(desc)}</p>${meta}${actions}</article>`;
   }
 
   /* Alle festen Texte der Seite in der gewählten Sprache */
@@ -145,10 +135,8 @@
   function render(cfg, projects, meta) {
     applyStatic(cfg);
     const grid = $("#grid");
-    grid.innerHTML = projects.map(cardHtml).join("");
+    grid.innerHTML = projects.map((p, i) => cardHtml(p, i === 0)).join("");
     $(".toolbar").hidden = projects.length <= 6;
-    $("#stats").innerHTML = `<div class="stat"><b data-n="${projects.length}">0</b><span>${esc(t("projects"))}</span></div><div class="stat"><b>100%</b><span>${esc(t("free"))}</span></div>`;
-    document.querySelectorAll("[data-n]").forEach((e) => countUp(e, +e.dataset.n));
     $("#updated").textContent = meta.stale ? t("stale") : t("asOf") + new Date(meta.t).toLocaleString(t("locale"), { dateStyle: "medium", timeStyle: "short" });
     $("#status").textContent = projects.length ? "" : t("none");
 
