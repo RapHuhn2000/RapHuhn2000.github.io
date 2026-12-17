@@ -18,7 +18,7 @@
     "Raphlex": {
       "title": "Raphlex",
       "icon": "📺",
-      "accent": "#ff7a3c",
+      "accent": "#c9855c",
       "description": "IPTV neu gedacht: Kostenloser Xtream-Codes-Player für Fire TV, Android TV, Android und Windows. Live-TV, TV-Guide, Aufnahmen, Filme, Serien und NAS.",
       "badge": "Beliebt",
       "description_en": "IPTV, reimagined: a free Xtream Codes player for Fire TV, Android TV, Android and Windows. Live TV, TV guide, recordings, movies, series and NAS.",
@@ -27,21 +27,21 @@
     "raphtor": {
       "title": "Raphtor",
       "icon": "🌐",
-      "accent": "#f2a33a",
+      "accent": "#d1a561",
       "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor.",
       "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor."
     },
     "raphtor-handybrowser": {
       "title": "Raphtor Handybrowser",
       "icon": "📱",
-      "accent": "#e8573f",
+      "accent": "#b86f5b",
       "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC.",
       "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC."
     },
     "FireTV-Clean-Launcher": {
       "title": "FireTV Clean Launcher",
       "icon": "🔥",
-      "accent": "#ffb347",
+      "accent": "#c79a6a",
       "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio.",
       "description_en": "A tidy, ad-free home screen for Amazon Fire TV, designed on the PC with Lumen and Lumen Studio."
     }

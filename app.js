@@ -6,8 +6,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Farben und Icons nur als Deko-Fallback, es wird keine Programmiersprache angezeigt */
-  const LANG_COLORS = { Dart: "#ff7a3c", Kotlin: "#e8573f", Java: "#ffb347", JavaScript: "#f2a33a" };
-  const FALLBACK_COLORS = ["#ff7a3c", "#f2a33a", "#e8573f", "#ffb347", "#ff9248"];
+  const LANG_COLORS = {};
+  const FALLBACK_COLORS = ["#c9855c", "#d1a561", "#b86f5b", "#c79a6a", "#9d8b6a"];
 
   /* Texte der Oberfläche */
   const T = {
