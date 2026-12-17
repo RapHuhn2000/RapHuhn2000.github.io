@@ -1,0 +1,43 @@
+{
+  "username": "RapHuhn2000",
+  "title": "RapHuhn2000",
+  "tagline": "Hier wohnen meine Projekte. Alles gratis, alles selbstgebaut.",
+  "intro": "Apps, Browser und Tools für Fire TV, Android und Windows. Such dir aus, was dich interessiert.",
+
+  "showForks": false,
+  "showArchived": false,
+
+  "hidden": ["RapHuhn2000.github.io"],
+
+  "pinned": ["Raphlex", "raphtor", "raphtor-handybrowser", "FireTV-Clean-Launcher"],
+
+  "overrides": {
+    "Raphlex": {
+      "title": "Raphlex",
+      "icon": "📺",
+      "accent": "#ff7a3c",
+      "description": "IPTV neu gedacht: Kostenloser Xtream-Codes-Player für Fire TV, Android TV, Android und Windows. Live-TV, TV-Guide, Aufnahmen, Filme, Serien und NAS.",
+      "badge": "Beliebt"
+    },
+    "raphtor": {
+      "title": "Raphtor",
+      "icon": "🌐",
+      "accent": "#f2a33a",
+      "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor."
+    },
+    "raphtor-handybrowser": {
+      "title": "Raphtor Handybrowser",
+      "icon": "📱",
+      "accent": "#e8573f",
+      "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC."
+    },
+    "FireTV-Clean-Launcher": {
+      "title": "FireTV Clean Launcher",
+      "icon": "🔥",
+      "accent": "#ffb347",
+      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio."
+    }
+  },
+
+  "extraProjects": []
+}
