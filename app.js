@@ -234,7 +234,7 @@
     if (!b) return;
     lbOpener = b;
     const img = box.querySelector("img");
-    img.src = b.dataset.shot; img.alt = t("shotOf") + b.dataset.title;
+    img.src = b.dataset.shot + (/^shots\//.test(b.dataset.shot) ? "?v=" + Math.floor(Date.now() / 600000) : ""); img.alt = t("shotOf") + b.dataset.title;
     box.querySelector("figcaption").textContent = b.dataset.title;
     box.querySelector(".lb-close").setAttribute("aria-label", t("close"));
     box.hidden = false; document.body.classList.add("lb-open");
