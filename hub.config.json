@@ -3,41 +3,50 @@
   "title": "RapHuhn2000",
   "tagline": "Hier wohnen meine Projekte. Alles gratis, alles selbstgebaut.",
   "intro": "Apps, Browser und Tools für Fire TV, Android und Windows. Such dir aus, was dich interessiert.",
-
   "showForks": false,
   "showArchived": false,
-
-  "hidden": ["RapHuhn2000.github.io"],
-
-  "pinned": ["Raphlex", "raphtor", "raphtor-handybrowser", "FireTV-Clean-Launcher"],
-
+  "hidden": [
+    "RapHuhn2000.github.io"
+  ],
+  "pinned": [
+    "Raphlex",
+    "raphtor",
+    "raphtor-handybrowser",
+    "FireTV-Clean-Launcher"
+  ],
   "overrides": {
     "Raphlex": {
       "title": "Raphlex",
       "icon": "📺",
       "accent": "#ff7a3c",
       "description": "IPTV neu gedacht: Kostenloser Xtream-Codes-Player für Fire TV, Android TV, Android und Windows. Live-TV, TV-Guide, Aufnahmen, Filme, Serien und NAS.",
-      "badge": "Beliebt"
+      "badge": "Beliebt",
+      "description_en": "IPTV, reimagined: a free Xtream Codes player for Fire TV, Android TV, Android and Windows. Live TV, TV guide, recordings, movies, series and NAS.",
+      "badge_en": "Popular"
     },
     "raphtor": {
       "title": "Raphtor",
       "icon": "🌐",
       "accent": "#f2a33a",
-      "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor."
+      "description": "Dein eigener Browser für Windows: dunkel, schnell, mit Werbeblocker, Passwortmanager und PDF-Editor.",
+      "description_en": "Your own browser for Windows: dark, fast, with ad blocker, password manager and PDF editor."
     },
     "raphtor-handybrowser": {
       "title": "Raphtor Handybrowser",
       "icon": "📱",
       "accent": "#e8573f",
-      "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC."
+      "description": "Dein Browser für Android: dunkel, schnell, mit Werbeblocker, Passwortmanager und Abgleich mit dem PC.",
+      "description_en": "Your browser for Android: dark, fast, with ad blocker, password manager and sync with your PC."
     },
     "FireTV-Clean-Launcher": {
       "title": "FireTV Clean Launcher",
       "icon": "🔥",
       "accent": "#ffb347",
-      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio."
+      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV, gestaltet am PC mit Lumen und Lumen Studio.",
+      "description_en": "A tidy, ad-free home screen for Amazon Fire TV, designed on the PC with Lumen and Lumen Studio."
     }
   },
-
-  "extraProjects": []
+  "extraProjects": [],
+  "tagline_en": "This is where my projects live. All free, all homemade.",
+  "intro_en": "Apps, browsers and tools for Fire TV, Android and Windows. Pick what interests you."
 }

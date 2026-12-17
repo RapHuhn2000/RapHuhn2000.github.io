@@ -5,9 +5,39 @@
   const CACHE_MS = 10 * 60 * 1000;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const LANG_COLORS = { Dart: "#00b4ab", Kotlin: "#a97bff", Java: "#e76f51", JavaScript: "#f7df1e", TypeScript: "#3178c6", Python: "#4b8bbe", HTML: "#e34c26", CSS: "#a259ff", "C#": "#68b04d", Go: "#00add8", Rust: "#dea584" };
+  /* Farben und Icons nur als Deko-Fallback, es wird keine Programmiersprache angezeigt */
+  const LANG_COLORS = { Dart: "#ff7a3c", Kotlin: "#e8573f", Java: "#ffb347", JavaScript: "#f2a33a" };
   const FALLBACK_COLORS = ["#ff7a3c", "#f2a33a", "#e8573f", "#ffb347", "#ff9248"];
-  const LANG_ICONS = { Dart: "🎯", Kotlin: "📱", Java: "☕", JavaScript: "🌐", TypeScript: "🌐", Python: "🐍", HTML: "🖥️", Go: "🐹", Rust: "🦀" };
+
+  /* Texte der Oberfläche */
+  const T = {
+    de: {
+      eyebrow: "Projekt-Hub", theme: "Hell / Dunkel", search: "Projekt suchen …",
+      projects: "Projekte", free: "Gratis", open: "Webseite öffnen", code: "Code",
+      footer: "Gebaut mit Liebe und ein bisschen Glut · Neue Projekte erscheinen automatisch",
+      asOf: "Stand: ", stale: "Offline-Stand, wird beim nächsten Besuch aktualisiert",
+      none: "Noch keine Projekte mit Webseite gefunden.", noMatch: "Nichts gefunden.",
+      error: "Die Projekte konnten gerade nicht geladen werden. Bitte später erneut versuchen.",
+      today: "heute aktualisiert", yesterday: "gestern aktualisiert",
+      days: (n) => `vor ${n} Tagen`, months: (n) => `vor ${n} Monaten`, years: (n) => `vor ${n} Jahren`, locale: "de-DE"
+    },
+    en: {
+      eyebrow: "Project hub", theme: "Light / Dark", search: "Search projects …",
+      projects: "Projects", free: "Free", open: "Open website", code: "Code",
+      footer: "Built with love and a little glow · New projects appear automatically",
+      asOf: "Updated: ", stale: "Offline copy, refreshed on your next visit",
+      none: "No projects with a website found yet.", noMatch: "Nothing found.",
+      error: "The projects could not be loaded right now. Please try again later.",
+      today: "updated today", yesterday: "updated yesterday",
+      days: (n) => `${n} days ago`, months: (n) => `${n} months ago`, years: (n) => `${n} years ago`, locale: "en-GB"
+    }
+  };
+
+  /* Sprache: gespeichert, sonst Browser */
+  let lang = localStorage.getItem("hub.lang") || ((navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en");
+  const t = (k) => T[lang][k];
+  /* Konfig-Text in der aktuellen Sprache, sonst deutsch */
+  const tr = (o, k) => (lang === "en" && o && o[k + "_en"]) || (o && o[k]) || "";
 
   /* Theme */
   const saved = localStorage.getItem("hub.theme");
@@ -22,11 +52,11 @@
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
   const ago = (iso) => {
     const d = (Date.now() - new Date(iso)) / 864e5;
-    if (d < 1) return "heute aktualisiert";
-    if (d < 2) return "gestern aktualisiert";
-    if (d < 30) return `vor ${Math.floor(d)} Tagen`;
-    if (d < 365) return `vor ${Math.floor(d / 30)} Monaten`;
-    return `vor ${Math.floor(d / 365)} Jahren`;
+    if (d < 1) return t("today");
+    if (d < 2) return t("yesterday");
+    if (d < 30) return t("days")(Math.floor(d));
+    if (d < 365) return t("months")(Math.floor(d / 30));
+    return t("years")(Math.floor(d / 365));
   };
 
   async function loadConfig() {
@@ -63,29 +93,26 @@
       if (r.archived && !cfg.showArchived) continue;
       const url = safeUrl(o.url) || safeUrl(r.homepage) || (r.has_pages ? `https://${cfg.username.toLowerCase()}.github.io/${r.name}/` : "");
       if (!url) continue; // keine Webseite: nicht anzeigen
-      list.push({
-        name: r.name, title: o.title || r.name, description: o.description || r.description || "",
-        icon: o.icon || LANG_ICONS[r.language] || "✨", accent: o.accent || "",
-        badge: o.badge || "", lang: r.language || "", url, code: r.html_url, pushed: r.pushed_at
-      });
+      list.push({ name: r.name, o, ghDesc: r.description || "", fallbackAccent: LANG_COLORS[r.language] || "", url, code: r.html_url, pushed: r.pushed_at });
     }
     for (const x of cfg.extraProjects || []) {
       if (!safeUrl(x.url)) continue;
-      list.push({ name: x.title, title: x.title, description: x.description || "", icon: x.icon || "✨", accent: x.accent || "", badge: x.badge || "", lang: x.lang || "", url: x.url, code: safeUrl(x.code), pushed: x.date || "" });
+      list.push({ name: x.title, o: x, ghDesc: "", fallbackAccent: "", url: x.url, code: safeUrl(x.code), pushed: x.date || "" });
     }
     const pins = (cfg.pinned || []).map((p) => p.toLowerCase());
     const rank = (p) => { const i = pins.indexOf(p.name.toLowerCase()); return i < 0 ? 999 : i; };
     list.sort((a, b) => rank(a) - rank(b) || new Date(b.pushed || 0) - new Date(a.pushed || 0));
-    list.forEach((p, i) => { p.accent = p.accent || LANG_COLORS[p.lang] || FALLBACK_COLORS[i % FALLBACK_COLORS.length]; });
+    list.forEach((p, i) => { p.accent = p.o.accent || p.fallbackAccent || FALLBACK_COLORS[i % FALLBACK_COLORS.length]; });
     return list;
   }
 
   function cardHtml(p) {
-    return `<article class="card" style="--c:${esc(p.accent)}" data-name="${esc((p.title + " " + p.description + " " + p.lang).toLowerCase())}" data-lang="${esc(p.lang)}">
-      <div class="card-head"><div class="icon">${esc(p.icon)}</div><h2>${esc(p.title)}</h2>${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
-      <p class="desc">${esc(p.description)}</p>
-      <div class="meta">${p.lang ? `<span><i class="dot"></i>${esc(p.lang)}</span>` : ""}${p.pushed ? `<span>${esc(ago(p.pushed))}</span>` : ""}</div>
-      <div class="actions"><a class="btn main" href="${esc(p.url)}" target="_blank" rel="noopener">Webseite öffnen</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}</div>
+    const title = p.o.title || p.name, desc = tr(p.o, "description") || p.ghDesc, badge = tr(p.o, "badge");
+    return `<article class="card" style="--c:${esc(p.accent)}" data-name="${esc((title + " " + desc).toLowerCase())}">
+      <div class="card-head"><div class="icon">${esc(p.o.icon || "✨")}</div><h2>${esc(title)}</h2>${badge ? `<span class="badge">${esc(badge)}</span>` : ""}</div>
+      <p class="desc">${esc(desc)}</p>
+      ${p.pushed ? `<div class="meta"><span>${esc(ago(p.pushed))}</span></div>` : ""}
+      <div class="actions"><a class="btn main" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(t("code"))}</a>` : ""}</div>
     </article>`;
   }
 
@@ -93,29 +120,46 @@
   function countUp(el, to) {
     if (reduce || to < 2) { el.textContent = to; return; }
     const t0 = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / 1100);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / 1100);
       el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
 
+  /* Alle festen Texte der Seite in der gewählten Sprache */
+  function applyStatic(cfg) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((e) => { e.textContent = t(e.dataset.i18n); });
+    $("#search").placeholder = t("search");
+    $("#themeBtn").title = $("#themeBtn").ariaLabel = t("theme");
+    $("#langBtn").textContent = lang === "de" ? "EN" : "DE";
+    $("#langBtn").title = lang === "de" ? "Switch to English" : "Auf Deutsch wechseln";
+    document.title = `${cfg.title} · ${t("eyebrow")}`;
+    $("#tagline").textContent = tr(cfg, "tagline");
+    $("#intro").textContent = tr(cfg, "intro");
+  }
+
+  let observer = null;
   function render(cfg, projects, meta) {
+    applyStatic(cfg);
     const grid = $("#grid");
     grid.innerHTML = projects.map(cardHtml).join("");
-    const langs = [...new Set(projects.map((p) => p.lang).filter(Boolean))].sort();
     $(".toolbar").hidden = projects.length <= 6;
-    $("#stats").innerHTML = `<div class="stat"><b data-n="${projects.length}">0</b><span>Projekte</span></div><div class="stat"><b data-n="${langs.length}">0</b><span>Sprachen</span></div><div class="stat"><b>100%</b><span>Gratis</span></div>`;
+    $("#stats").innerHTML = `<div class="stat"><b data-n="${projects.length}">0</b><span>${esc(t("projects"))}</span></div><div class="stat"><b>100%</b><span>${esc(t("free"))}</span></div>`;
     document.querySelectorAll("[data-n]").forEach((e) => countUp(e, +e.dataset.n));
-    $("#updated").textContent = meta.stale ? "Offline-Stand, wird beim nächsten Besuch aktualisiert" : "Stand: " + new Date(meta.t).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
-    $("#status").textContent = projects.length ? "" : "Noch keine Projekte mit Webseite gefunden.";
+    $("#updated").textContent = meta.stale ? t("stale") : t("asOf") + new Date(meta.t).toLocaleString(t("locale"), { dateStyle: "medium", timeStyle: "short" });
+    $("#status").textContent = projects.length ? "" : t("none");
 
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { const c = e.target; c.style.transitionDelay = (c.dataset.i % 3) * 90 + "ms"; c.classList.add("in"); io.unobserve(c); setTimeout(() => { c.style.transitionDelay = ""; c.classList.add("tilt"); }, 900); }
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { const c = e.target; c.style.transitionDelay = (c.dataset.i % 3) * 90 + "ms"; c.classList.add("in"); observer.unobserve(c); setTimeout(() => { c.style.transitionDelay = ""; c.classList.add("tilt"); }, 900); }
     }), { threshold: .12 });
-    grid.querySelectorAll(".card").forEach((c, i) => { c.dataset.i = i; io.observe(c); if (!reduce) enableTilt(c); });
-    bindFilters();
+    grid.querySelectorAll(".card").forEach((c, i) => { c.dataset.i = i; observer.observe(c); if (!reduce) enableTilt(c); });
+    // Sicherheitsnetz: falls der Beobachter nie auslöst, trotzdem anzeigen
+    setTimeout(() => grid.querySelectorAll(".card:not(.in)").forEach((c) => c.classList.add("in")), 2500);
+    applySearch();
   }
 
   /* 3D-Neigung und Lichtfleck */
@@ -133,34 +177,36 @@
     c.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); c.style.transform = ""; });
   }
 
-  function bindFilters() {
-    let lang = "";
-    const apply = () => {
-      const q = $("#search").value.trim().toLowerCase();
-      let n = 0;
-      document.querySelectorAll(".card").forEach((c) => {
-        const ok = (!lang || c.dataset.lang === lang) && (!q || c.dataset.name.includes(q));
-        c.style.display = ok ? "" : "none"; if (ok) n++;
-      });
-      $("#status").textContent = n ? "" : "Nichts gefunden.";
-    };
-    $("#search").addEventListener("input", apply);
+  function applySearch() {
+    const q = $("#search").value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll(".card").forEach((c) => {
+      const ok = !q || c.dataset.name.includes(q);
+      c.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    if (document.querySelectorAll(".card").length) $("#status").textContent = n ? "" : t("noMatch");
   }
 
   async function init() {
     const grid = $("#grid");
     grid.innerHTML = '<div class="skeleton"></div>'.repeat(3);
+    $("#search").addEventListener("input", applySearch);
     try {
       const cfg = await loadConfig();
-      document.title = `${cfg.title} · Projekt-Hub`;
       $("#brandName").textContent = cfg.title; $("#heroTitle").textContent = cfg.title;
-      $("#tagline").textContent = cfg.tagline || ""; $("#intro").textContent = cfg.intro || "";
       $("#ghLink").href = `https://github.com/${cfg.username}`;
-      const { repos, t, stale } = await loadRepos(cfg.username);
-      render(cfg, buildProjects(cfg, repos), { t, stale });
+      const { repos, t: ts, stale } = await loadRepos(cfg.username);
+      const projects = buildProjects(cfg, repos);
+      const draw = () => render(cfg, projects, { t: ts, stale });
+      $("#langBtn").addEventListener("click", () => {
+        lang = lang === "de" ? "en" : "de";
+        localStorage.setItem("hub.lang", lang);
+        draw();
+      });
+      draw();
     } catch (e) {
       grid.innerHTML = "";
-      $("#status").textContent = "Die Projekte konnten gerade nicht geladen werden. Bitte später erneut versuchen.";
+      $("#status").textContent = t("error");
       console.error(e);
     }
   }
