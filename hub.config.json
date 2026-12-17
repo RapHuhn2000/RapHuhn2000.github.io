@@ -46,8 +46,8 @@
       "title": "FireTV Clean Launcher",
       "icon": "🔥",
       "accent": "#c79a6a",
-      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV. Gestaltet am PC mit Lumen und Lumen Studio.",
-      "description_en": "A tidy, ad-free home screen for Amazon Fire TV. Designed on the PC with Lumen and Lumen Studio.",
+      "description": "Aufgeräumte, werbefreie Startseite für Amazon Fire TV. Gestaltet am PC mit Lumen und Lumen Studio. Es gibt die Version für PC und Android.",
+      "description_en": "A tidy, ad-free home screen for Amazon Fire TV. Designed on the PC with Lumen and Lumen Studio. Available for PC and Android.",
       "screenshot": "shots/FireTV-Clean-Launcher.jpg"
     }
   },
