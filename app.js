@@ -127,7 +127,7 @@
       raf = requestAnimationFrame(() => {
         const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
-        if (c.classList.contains("tilt")) c.style.transform = `rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-6px)`;
+        if (c.classList.contains("tilt")) c.style.transform = `rotateX(${(.5 - y) * 3}deg) rotateY(${(x - .5) * 4}deg) translateY(-3px)`;
       });
     });
     c.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); c.style.transform = ""; });
@@ -159,8 +159,8 @@
     let w, h, ps = [];
     const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.width = innerWidth * d; h = cv.height = innerHeight * d; };
     size(); addEventListener("resize", size);
-    const mk = (init) => ({ x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: (Math.random() * 2 + .6) * (w / 1400 + .6), v: Math.random() * .5 + .25, s: Math.random() * Math.PI * 2, a: Math.random() * .6 + .2 });
-    const n = Math.min(60, Math.round(innerWidth / 22));
+    const mk = (init) => ({ x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: (Math.random() * 2 + .6) * (w / 1400 + .6), v: Math.random() * .5 + .25, s: Math.random() * Math.PI * 2, a: Math.random() * .4 + .15 });
+    const n = Math.min(18, Math.round(innerWidth / 70));
     ps = Array.from({ length: n }, () => mk(true));
     let last = 0;
     (function loop(t) {
@@ -170,7 +170,7 @@
           p.y -= p.v * (h / 900); p.x += Math.sin(t / 1400 + p.s) * .4;
           if (p.y < -10) Object.assign(p, mk(false));
           const fade = Math.min(1, p.y / (h * .3)) * p.a;
-          ctx.beginPath(); ctx.fillStyle = `rgba(255,${150 + p.s * 10 | 0},70,${fade})`; ctx.shadowColor = "rgba(255,140,60,.9)"; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.fillStyle = `rgba(255,${150 + p.s * 10 | 0},70,${fade})`; ctx.shadowColor = "rgba(255,140,60,.9)"; ctx.shadowBlur = 6;
           ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
         }
       }
