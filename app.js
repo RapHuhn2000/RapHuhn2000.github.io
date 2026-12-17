@@ -105,7 +105,7 @@
     const grid = $("#grid");
     grid.innerHTML = projects.map(cardHtml).join("");
     const langs = [...new Set(projects.map((p) => p.lang).filter(Boolean))].sort();
-    $("#chips").innerHTML = ["Alle", ...langs].map((l, i) => `<button class="chip${i ? "" : " on"}" data-l="${i ? esc(l) : ""}">${esc(l)}</button>`).join("");
+    $(".toolbar").hidden = projects.length <= 6;
     $("#stats").innerHTML = `<div class="stat"><b data-n="${projects.length}">0</b><span>Projekte</span></div><div class="stat"><b data-n="${langs.length}">0</b><span>Sprachen</span></div><div class="stat"><b>100%</b><span>Gratis</span></div>`;
     document.querySelectorAll("[data-n]").forEach((e) => countUp(e, +e.dataset.n));
     $("#updated").textContent = meta.stale ? "Offline-Stand, wird beim nächsten Besuch aktualisiert" : "Stand: " + new Date(meta.t).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
@@ -145,41 +145,9 @@
       $("#status").textContent = n ? "" : "Nichts gefunden.";
     };
     $("#search").addEventListener("input", apply);
-    $("#chips").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      document.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
-      lang = b.dataset.l; apply();
-    });
-  }
-
-  /* Funken im Hintergrund */
-  function embers() {
-    if (reduce) return;
-    const cv = $("#embers"), ctx = cv.getContext("2d");
-    let w, h, ps = [];
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.width = innerWidth * d; h = cv.height = innerHeight * d; };
-    size(); addEventListener("resize", size);
-    const mk = (init) => ({ x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: (Math.random() * 2 + .6) * (w / 1400 + .6), v: Math.random() * .5 + .25, s: Math.random() * Math.PI * 2, a: Math.random() * .4 + .15 });
-    const n = Math.min(18, Math.round(innerWidth / 70));
-    ps = Array.from({ length: n }, () => mk(true));
-    let last = 0;
-    (function loop(t) {
-      if (!document.hidden && t - last > 16) {
-        last = t; ctx.clearRect(0, 0, w, h);
-        for (const p of ps) {
-          p.y -= p.v * (h / 900); p.x += Math.sin(t / 1400 + p.s) * .4;
-          if (p.y < -10) Object.assign(p, mk(false));
-          const fade = Math.min(1, p.y / (h * .3)) * p.a;
-          ctx.beginPath(); ctx.fillStyle = `rgba(255,${150 + p.s * 10 | 0},70,${fade})`; ctx.shadowColor = "rgba(255,140,60,.9)"; ctx.shadowBlur = 6;
-          ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-        }
-      }
-      requestAnimationFrame(loop);
-    })(0);
   }
 
   async function init() {
-    embers();
     const grid = $("#grid");
     grid.innerHTML = '<div class="skeleton"></div>'.repeat(3);
     try {
